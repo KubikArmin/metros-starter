@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budapest Metrói - Játék</title>
+    <link rel="stylesheet" href="game.style.css" />
+  </head>
+  <body>
+    <main class="game-container">
+      <section id="gameBoardContainer" class="game-board-container"></section>
+
+      <div class="top-info-wrapper">
+        <section class="info-block card-block">
+          <h3>Felhúzott kártya</h3>
+          <img
+            id="cardDrawnImage"
+            src="images/cards/valto.png"
+            alt="Felhúzott kártya"
+          />
+          <button id="endRound" class="btn-primary">Forduló befejezése</button>
+        </section>
+
+        <section class="time-block">
+          <h3>Játékos</h3>
+          <h1 id="playerHeading">Játékosnév megadása sikertelen</h1>
+          <h3 id="roundCounterHeading">. kör</h3>
+          <h1 id="metroLineHeading"></h1>
+          <h3>Eltelt idő</h3>
+          <h1 id="timer">00:00</h1>
+        </section>
+      </div>
+
+      <section class="score-block">
+        <h3>Pontszámítás</h3>
+        <div class="score-placeholder">
+          <table class="score-table">
+            <colgroup>
+              <col class="col-main-icon" />
+              <col class="col-input" />
+              <col class="col-op" />
+              <col class="col-input" />
+              <col class="col-op" />
+              <col class="col-input" />
+              <col class="col-op" />
+              <col class="col-input" />
+              <col class="col-spacer" />
+              <col class="col-m-icon" />
+              <col class="col-op" />
+              <col class="col-input" />
+              <col class="col-op" />
+              <col class="col-input" />
+            </colgroup>
+
+            <tbody>
+              <tr>
+                <td>
+                  <img
+                    src="images/pointing/cross.png"
+                    alt="Kereszt"
+                    class="score-img"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td></td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td></td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td></td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/2lines2.png"
+                    alt="M2"
+                    class="score-img"
+                  />
+                </td>
+                <td>
+                  <img
+                    src="images/pointing/multiply.png"
+                    alt="X"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td>
+                  <img
+                    src="images/pointing/equals.png"
+                    alt="="
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/multiply.png"
+                    alt="X"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/multiply.png"
+                    alt="X"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/multiply.png"
+                    alt="X"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/multiply.png"
+                    alt="X"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td colspan="5"></td>
+                <td>
+                  <img
+                    src="images/pointing/plus.png"
+                    alt="+"
+                    class="score-img icon-op"
+                  />
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <img
+                    src="images/pointing/station.png"
+                    alt="Kör"
+                    class="score-img"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td></td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td></td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td></td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/3lines5.png"
+                    alt="M5"
+                    class="score-img"
+                  />
+                </td>
+                <td>
+                  <img
+                    src="images/pointing/multiply.png"
+                    alt="X"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td>
+                  <img
+                    src="images/pointing/equals.png"
+                    alt="="
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/plus.png"
+                    alt="+"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/plus.png"
+                    alt="+"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/plus.png"
+                    alt="+"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/plus.png"
+                    alt="+"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td colspan="5"></td>
+                <td>
+                  <img
+                    src="images/pointing/plus.png"
+                    alt="+"
+                    class="score-img icon-op"
+                  />
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <img
+                    src="images/pointing/duna.png"
+                    alt="Duna"
+                    class="score-img"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td></td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td></td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td></td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/4lines9.png"
+                    alt="M9"
+                    class="score-img"
+                  />
+                </td>
+                <td>
+                  <img
+                    src="images/pointing/multiply.png"
+                    alt="X"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td>
+                  <img
+                    src="images/pointing/equals.png"
+                    alt="="
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/equals.png"
+                    alt="="
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/equals.png"
+                    alt="="
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/equals.png"
+                    alt="="
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td></td>
+                <td>
+                  <img
+                    src="images/pointing/equals.png"
+                    alt="="
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td colspan="5"></td>
+                <td>
+                  <img
+                    src="images/pointing/equals.png"
+                    alt="="
+                    class="score-img icon-op"
+                  />
+                </td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td>
+                  <img
+                    src="images/pointing/plus.png"
+                    alt="+"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td>
+                  <img
+                    src="images/pointing/plus.png"
+                    alt="+"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td>
+                  <img
+                    src="images/pointing/plus.png"
+                    alt="+"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td>
+                  <img
+                    src="images/pointing/equals.png"
+                    alt="="
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td>
+                  <img
+                    src="images/pointing/plus.png"
+                    alt="+"
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+                <td>
+                  <img
+                    src="images/pointing/plus.png"
+                    alt="="
+                    class="score-img icon-op"
+                  />
+                </td>
+                <td><input type="text" readonly class="score-input" /></td>
+              </tr>
+
+              <tr>
+                <td>
+                  <img
+                    src="images/pointing/train.png"
+                    alt="Vonat"
+                    class="score-img"
+                  />
+                </td>
+                <td colspan="13">
+                  <div id="scoreTrackDiv" class="score-track-row">
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <h3 id="finalPoints">Végső pontszám: -</h3>
+        </div>
+      </section>
+
+      <div id="messageModal" class="modal-backdrop">
+        <div class="modal-content">
+          <span id="closeButton" class="modal-close-button">&times;</span>
+
+          <h2 id="messageModalTitle">❌ Hiba ❌</h2>
+          <p id="messageModalText">A kért művelet nem hajtható végre!</p>
+        </div>
+      </div>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budapest Metrói - Menü</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="menu-box">
+      <h1>Budapest Metrói</h1>
+
+      <div id="rulesModal" class="modal-backdrop">
+        <div class="modal-content">
+          <span id="closeButton" class="modal-close-button">&times;</span>
+
+          <h2>🖱️ Irányítás 🖱️</h2>
+          <p>
+            A játék alapvető szabályaira itt nem térünk ki, az irányítást
+            részletezzük!
+          </p>
+          <p>
+            Minden fordulóban szürke körrel jelöljük azt a kezdőállomást,
+            ahonnan a metróvonal építése elkezdhető.
+          </p>
+          <p>
+            Egy szakasz behúzásához először kattintson egy olyan állomásra, ami
+            már a metróvonal része, majd egy olyanra, amely megfelel a húzott
+            kártyának (vagy a Deák-térre). Ellenkező esetben figyelmeztető
+            üzenetet kaphat!
+          </p>
+          <p>
+            Ha a szakasz a játékszabály szerint nem húzható be, akkor egy
+            hibaablak jelenik meg.
+          </p>
+          <p>
+            Minden forduló a "<i>Forduló vége</i>" gombra kattintással ér véget.
+            Amikor ez a gomb megjelenik, még egy szakasz behúzására van
+            lehetősége, majd a gomb megnyomására a forduló lezárul, megtörténik
+            a pontok megjelenítése, és új forduló kezdődik.
+          </p>
+          <p>
+            A 4. forduló végeztével a feladatkiírásban kért módon összpontszám
+            kiszámítás történik, amit egy felugró ablakban is megtekinthet.
+          </p>
+        </div>
+      </div>
+
+      <input
+        id="playerInput"
+        type="text"
+        class="player-name"
+        placeholder="Játékosnév"
+      />
+
+      <p id="warningMessage">A játékosnév megadása kötelező!</p>
+
+      <button id="startButton" class="btn-primary">Játék indítása</button>
+      <button id="rulesButton" class="btn-secondary">Irányítás</button>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
